@@ -14,8 +14,9 @@ const CONTACT_EMAIL = "108.ncd@gmail.com";
 
 const MIN_MONTHS = 3; // durée minimale de location, en mois
 const RATES = [
-  { price:70,  fr:"Location, 3 mois (minimum)", en:"Rental, 3 months (minimum)" },
-  { price:700, fr:"Achat",                      en:"Purchase" },
+  { price:70,  fr:"Louer 3 mois", en:"Rent 3 months" },
+  { price:120, fr:"Louer 6 mois", en:"Rent 6 months" },
+  { price:700, fr:"Acheter",      en:"Buy" },
 ];
 
 const HARMONIUMS = [
