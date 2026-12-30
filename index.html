@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Location d’harmoniums à Montréal</title>
-<meta name="description" content="Harmoniums à louer à Montréal pour un kirtan, un cours ou un concert. Harmonium rental in Montreal.">
+<title>Harmoniums à louer ou à acheter, Montréal</title>
+<meta name="description" content="Harmoniums à louer (3 mois et plus) ou à acheter à Montréal. Harmoniums to rent or buy in Montreal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%238A2B22'/%3E%3Cpath d='M5 11h22v16H5z' fill='%23fff'/%3E%3Cpath d='M10 11h4v9h-4zM18 11h4v9h-4z' fill='%23231512'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
@@ -53,7 +53,7 @@ section{padding:4.5rem 0}
 section h2{font-size:clamp(1.9rem,5vw,3rem)}
 .lede{color:var(--muted);max-width:56ch;margin-top:.7rem}
 
-.rates{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(1.5rem,7vw,4.5rem);margin:2rem 0 0}
+.rates{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:0 clamp(1.5rem,7vw,4.5rem);margin:2rem 0 0}
 .rates div{display:flex;flex-direction:column-reverse}
 .rates dt{color:var(--muted)}
 .rates dd{margin:0;font:400 clamp(2rem,8vw,3rem)/1.1 Caprasimo,Georgia,serif;color:var(--lacquer)}
@@ -100,8 +100,8 @@ footer a{color:#fff}
     <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
   </div></div>
   <div class="pitch">
-    <h1 data-t="title">Harmoniums à louer à Montréal</h1>
-    <div><p data-t="intro" style="margin-bottom:1.25rem">Pour un kirtan, un cours, un concert, ou pour essayer l’instrument avant d’en acheter un.</p>
+    <h1 data-t="title">Harmoniums à louer ou à acheter à Montréal</h1>
+    <div><p data-t="intro" style="margin-bottom:1.25rem">Louez-en un pour trois mois ou plus, le temps d’apprendre, ou achetez-le.</p>
     <a class="btn" href="#harmoniums" data-t="see">Voir les harmoniums</a></div>
   </div>
   <div class="instrument">
@@ -121,9 +121,9 @@ footer a{color:#fff}
 
 <section class="how"><div class="wrap">
   <div>
-    <h2 data-t="howTitle">Comment louer</h2>
+    <h2 data-t="howTitle">Comment ça marche</h2>
     <ol class="steps">
-      <li><div><b data-t="s1">Envoyez vos dates</b><span data-t="s1t">Indiquez l’harmonium souhaité et la durée de location.</span></div></li>
+      <li><div><b data-t="s1">Envoyez votre demande</b><span data-t="s1t">Choisissez un harmonium, puis la location ou l’achat.</span></div></li>
       <li><div><b data-t="s2">Recevez la confirmation</b><span data-t="s2t">On vous répond par courriel pour confirmer la disponibilité.</span></div></li>
       <li><div><b data-t="s3">Venez le chercher à Montréal</b><span data-t="s3t">L’adresse et l’heure sont fixées avec vous.</span></div></li>
     </ol>
@@ -140,11 +140,12 @@ footer a{color:#fff}
 </div></section>
 
 <section id="demande"><div class="wrap">
-  <h2 data-t="formTitle">Demande de location</h2>
-  <p class="lede" data-t="formLede">Ce n’est pas encore une réservation : elle est confirmée par courriel.</p>
+  <h2 data-t="formTitle">Votre demande</h2>
+  <p class="lede" data-t="formLede">Rien n’est réservé avant la confirmation par courriel.</p>
   <form id="form" novalidate>
+    <label><span data-t="fKind">Je souhaite</span><select name="kind"><option value="rent" data-t="oRent">Louer</option><option value="buy" data-t="oBuy">Acheter</option></select></label>
     <label><span data-t="fWhich">Harmonium</span><select name="which" id="which"></select></label>
-    <div class="two">
+    <div class="two" id="dates">
       <label><span data-t="fFrom">Du</span><input type="date" name="from" required></label>
       <label><span data-t="fTo">Au</span><input type="date" name="to" required></label>
     </div>
@@ -159,31 +160,31 @@ footer a{color:#fff}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span data-t="foot">Location d’harmoniums, Montréal</span><a id="mail"></a></div></footer>
+<footer><div class="wrap"><span data-t="foot">Harmoniums à louer ou à acheter, Montréal</span><a id="mail"></a></div></footer>
 
 <script src="harmoniums.js"></script>
 <script>
 /* French page text lives in the HTML above. English versions: */
 const EN = {
-  title:"Harmoniums for rent in Montreal", intro:"For a kirtan, a class, a concert, or to try the instrument before buying one.",
+  title:"Harmoniums to rent or buy in Montreal", intro:"Rent one for three months or more while you learn, or buy it.",
   see:"See the harmoniums", hint:"Tap the keys to play", drone:"Drone",
   listTitle:"The harmoniums", listLede:"Pick the one you like, or ask for advice if you’re not sure.",
-  howTitle:"How to rent", s1:"Send your dates", s1t:"Say which harmonium you’d like and for how long.",
+  howTitle:"How it works", s1:"Send your request", s1t:"Choose a harmonium, then rent or buy.",
   s2:"Get a confirmation", s2t:"You’ll get an email reply confirming availability.",
   s3:"Pick it up in Montreal", s3t:"We’ll agree on the address and time with you.",
   careTitle:"Taking care of it", c1:"Keep it dry, away from direct sun and heaters.", c2:"Open at least one stop before pumping.",
   c3:"Pump gently: the bellows don’t need force.", c4:"Close the bellows and the lid before moving it.",
-  formTitle:"Rental request", formLede:"This isn’t a booking yet: bookings are confirmed by email.",
+  formTitle:"Your request", formLede:"Nothing is reserved until it’s confirmed by email.",
   fWhich:"Harmonium", fFrom:"From", fTo:"To", fName:"Name", fPhone:"Phone (optional)", fMsg:"Message (optional)",
-  send:"Prepare the email", foot:"Harmonium rental, Montreal"
+  send:"Prepare the email", foot:"Harmoniums to rent or buy, Montreal", fKind:"I’d like to", oRent:"Rent", oBuy:"Buy"
 };
 /* Text the script writes itself */
 const X = {
-  fr:{ doc:"Location d’harmoniums à Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", out:"Loué en ce moment", any:"Pas de préférence",
-    subj:"Location d’harmonium", miss:"Indiquez votre nom et les deux dates.", order:"La date de fin doit suivre la date de début.", past:"La date de début est déjà passée.",
+  fr:{ doc:"Harmoniums à louer ou à acheter, Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", out:"Non disponible", any:"Pas de préférence",
+    subjs:{rent:"Location d’harmonium", buy:"Achat d’harmonium"}, noName:"Indiquez votre nom.", miss:"Indiquez votre nom et les deux dates.", order:d => `La location dure au moins ${MIN_MONTHS} mois : choisissez une fin le ${d} ou après.`, past:"La date de début est déjà passée.",
     ok:"Votre courriel est prêt : appuyez sur Envoyer dans votre application. Rien ne s’est ouvert? Écrivez à " },
-  en:{ doc:"Harmonium rental in Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", out:"Currently rented", any:"No preference",
-    subj:"Harmonium rental", miss:"Enter your name and both dates.", order:"The end date must come after the start date.", past:"The start date has already passed.",
+  en:{ doc:"Harmoniums to rent or buy, Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", out:"Not available", any:"No preference",
+    subjs:{rent:"Harmonium rental", buy:"Harmonium purchase"}, noName:"Enter your name.", miss:"Enter your name and both dates.", order:d => `Rentals last at least ${MIN_MONTHS} months: choose an end date of ${d} or later.`, past:"The start date has already passed.",
     ok:"Your email is ready: press Send in your email app. Nothing opened? Write to " }
 };
 const $ = id => document.getElementById(id), FR = {};
@@ -237,20 +238,24 @@ document.querySelector(".lang").onclick = e => { const b = e.target.closest("[da
 $("list").onclick = e => { const a = e.target.closest("[data-pick]"); if (a) $("which").value = a.dataset.pick; };
 
 const f = $("form"), now = new Date(), today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
-f.from.min = f.to.min = today;
-f.from.onchange = () => { f.to.min = f.from.value || today; };
+/* Same day N months later, or that month's last day if it is shorter */
+const minEnd = iso => { const [y,m,d] = iso.split("-").map(Number), last = new Date(Date.UTC(y, m-1+MIN_MONTHS+1, 0)).getUTCDate(); return new Date(Date.UTC(y, m-1+MIN_MONTHS, Math.min(d,last))).toISOString().slice(0,10); };
+f.from.min = today; f.to.min = minEnd(today);
+f.from.onchange = () => { if (!f.from.value) return; f.to.min = minEnd(f.from.value); if (!f.to.value || f.to.value < f.to.min) f.to.value = f.to.min; };
+f.kind.onchange = () => { $("dates").hidden = f.kind.value === "buy"; $("status").hidden = true; };
 f.onsubmit = e => {
   e.preventDefault();
   const x = X[lang], t = lang === "en" ? EN : FR, st = $("status"), name = f.elements.name.value.trim();
-  const a = f.from.value, b = f.to.value, err = !name || !a || !b ? x.miss : a < today ? x.past : b < a ? x.order : "";
+  const buy = f.kind.value === "buy", a = f.from.value, b = f.to.value, short = !buy && a && b && b < minEnd(a);
+  const err = buy ? (name ? "" : x.noName) : !name || !a || !b ? x.miss : a < today ? x.past : short ? x.order(new Date(minEnd(a) + "T12:00:00").toLocaleDateString(lang + "-CA", {day:"numeric", month:"long", year:"numeric"})) : "";
   st.hidden = false; st.className = err ? "err" : "";
-  if (err) { st.textContent = err; (!a ? f.from : !b || b < a ? f.to : !name ? f.elements.name : f.from).focus(); return; }
+  if (err) { st.textContent = err; (buy ? f.elements.name : !a ? f.from : !b || short ? f.to : !name ? f.elements.name : f.from).focus(); return; }
   const which = f.which.value === "" ? x.any : tr(HARMONIUMS[f.which.value].name);
-  const lines = [`${t.fWhich}: ${which}`, `${t.fFrom}: ${a}`, `${t.fTo}: ${b}`, `${t.fName}: ${name}`];
+  const lines = [`${buy ? t.oBuy : t.oRent}: ${which}`, ...(buy ? [] : [`${t.fFrom}: ${a}`, `${t.fTo}: ${b}`]), `${t.fName}: ${name}`];
   if (f.phone.value.trim()) lines.push(`${lang === "en" ? "Phone" : "Téléphone"}: ${f.phone.value.trim()}`);
   if (f.msg.value.trim()) lines.push("", f.msg.value.trim());
   st.innerHTML = `${x.ok}<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>.`;
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(x.subj + " : " + which)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(x.subjs[f.kind.value] + " : " + which)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
 };
 
 /* Playable keyboard: two octaves on wide screens, one on phones */

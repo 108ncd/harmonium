@@ -4,18 +4,18 @@
 
    RATES : les tarifs, les mêmes pour tous les harmoniums.
    price : seulement si un harmonium a un tarif différent,
-           ex. { fr:"15 $ par semaine", en:"$15 per week" }
+           ex. { fr:"90 $ pour 3 mois", en:"$90 for 3 months" }
    note  : ex. { fr:"3 octaves, avec étui", en:"3 octaves, with case" }
    Laissez "" si vous n'avez rien à indiquer. Leave "" for nothing.
-   available : false = affiché « Loué en ce moment »
+   available : false = affiché « Non disponible »
    Pour retirer un harmonium, supprimez sa ligne.
    ================================================================ */
 const CONTACT_EMAIL = "108.ncd@gmail.com";
 
+const MIN_MONTHS = 3; // durée minimale de location, en mois
 const RATES = [
-  { price:10, fr:"1 semaine", en:"1 week" },
-  { price:30, fr:"1 mois",    en:"1 month" },
-  { price:70, fr:"3 mois",    en:"3 months" },
+  { price:70,  fr:"Location, 3 mois (minimum)", en:"Rental, 3 months (minimum)" },
+  { price:700, fr:"Achat",                      en:"Purchase" },
 ];
 
 const HARMONIUMS = [
