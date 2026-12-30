@@ -14,6 +14,7 @@
 const CONTACT_EMAIL = "108.ncd@gmail.com";
 
 const MIN_MONTHS = 3; // durée minimale de location, en mois
+const DEPOSIT = 200;  // dépôt remboursable par location, en $ (0 = aucun)
 const RATES = [
   { price:70,  fr:"Louer 3 mois", en:"Rent 3 months" },
   { price:120, fr:"Louer 6 mois", en:"Rent 6 months" },

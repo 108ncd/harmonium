@@ -57,6 +57,7 @@ section h2{font-size:clamp(1.9rem,5vw,3rem)}
 .rates div{display:flex;flex-direction:column-reverse}
 .rates dt{color:var(--muted)}
 .rates dd{margin:0;font:400 clamp(2rem,8vw,3rem)/1.1 Caprasimo,Georgia,serif;color:var(--lacquer)}
+.dep{margin-top:1.25rem;max-width:56ch}
 .list{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:3rem 1.75rem}
 @media(min-width:640px){.list{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.list{grid-template-columns:repeat(6,1fr)}.list li{grid-column:span 2}.list li:nth-child(-n+2){grid-column:span 3}}
@@ -116,6 +117,7 @@ footer a{color:#fff}
   <h2 data-t="listTitle">Les harmoniums</h2>
   <p class="lede" data-t="listLede">Choisissez celui qui vous plaît, ou demandez conseil si vous hésitez.</p>
   <dl class="rates" id="rates"></dl>
+  <p class="dep" data-dep></p>
   <ul class="list" id="list"></ul>
 </div></section>
 
@@ -123,6 +125,7 @@ footer a{color:#fff}
   <h2 data-t="drumTitle">Les mridangas</h2>
   <p class="lede" data-t="drumLede">Le tambour à deux faces du kirtan. En location seulement.</p>
   <dl class="rates" id="drumRates"></dl>
+  <p class="dep" data-dep></p>
   <ul class="list" id="drumList"></ul>
 </div></section>
 
@@ -189,10 +192,10 @@ const EN = {
 /* Text the script writes itself */
 const X = {
   fr:{ doc:"Harmoniums et mridangas à louer, Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", askM:"Demander ce mridanga", out:"Non disponible", anyH:"Harmonium, pas de préférence", anyM:"Mridanga, pas de préférence",
-    subjs:{rent:"Location", buy:"Achat"}, noName:"Indiquez votre nom.", miss:"Indiquez votre nom et les deux dates.", order:d => `La location dure au moins ${MIN_MONTHS} mois : choisissez une fin le ${d} ou après.`, past:"La date de début est déjà passée.",
+    dep:d => `Location : dépôt de ${d}\u00a0$ en plus, remboursé quand l’instrument revient en bon état.`, depMail:d => `Dépôt remboursable : ${d} $`, subjs:{rent:"Location", buy:"Achat"}, noName:"Indiquez votre nom.", miss:"Indiquez votre nom et les deux dates.", order:d => `La location dure au moins ${MIN_MONTHS} mois : choisissez une fin le ${d} ou après.`, past:"La date de début est déjà passée.",
     ok:"Votre courriel est prêt : appuyez sur Envoyer dans votre application. Rien ne s’est ouvert? Écrivez à " },
   en:{ doc:"Harmoniums and mridangas for rent, Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", askM:"Request this mridanga", out:"Not available", anyH:"Harmonium, no preference", anyM:"Mridanga, no preference",
-    subjs:{rent:"Rental", buy:"Purchase"}, noName:"Enter your name.", miss:"Enter your name and both dates.", order:d => `Rentals last at least ${MIN_MONTHS} months: choose an end date of ${d} or later.`, past:"The start date has already passed.",
+    dep:d => `Rentals: a $${d} deposit is added, refunded when the instrument comes back in good condition.`, depMail:d => `Refundable deposit: $${d}`, subjs:{rent:"Rental", buy:"Purchase"}, noName:"Enter your name.", miss:"Enter your name and both dates.", order:d => `Rentals last at least ${MIN_MONTHS} months: choose an end date of ${d} or later.`, past:"The start date has already passed.",
     ok:"Your email is ready: press Send in your email app. Nothing opened? Write to " }
 };
 const $ = id => document.getElementById(id), FR = {};
@@ -239,6 +242,7 @@ function list(){
   const x = X[lang];
   const rates = list => list.map(r => `<div><dt>${esc(tr(r))}</dt><dd>${lang === "en" ? "$" + r.price : r.price + "\u00a0$"}</dd></div>`).join("");
   $("rates").innerHTML = rates(RATES); $("drumRates").innerHTML = rates(RATES.filter(r => !r.buy));
+  document.querySelectorAll("[data-dep]").forEach(e => { e.hidden = !DEPOSIT; e.textContent = DEPOSIT ? x.dep(DEPOSIT) : ""; });
   const cards = drum => ITEMS.map((h,i) => h.drum !== drum ? "" : `<li><div class="pic">${found[i] ? `<img src="${esc(found[i])}" alt="${esc(tr(h.name))}">` : (drum ? drumDrawing : drawing)(h.wood) + `<small>${x.pic}</small>`}</div>
     <h3>${esc(tr(h.name))}</h3>${tr(h.note) ? `<p class="meta">${esc(tr(h.note))}</p>` : ""}${tr(h.price) ? `<p class="price">${esc(tr(h.price))}</p>` : ""}
     ${h.available ? `<a class="btn" href="#demande" data-pick="${i}">${drum ? x.askM : x.ask}</a>` : `<p class="out">${x.out}</p>`}</li>`).join("");
@@ -282,6 +286,7 @@ f.onsubmit = e => {
   if (err) { st.textContent = err; (buy ? f.elements.name : !a ? f.from : !b || short ? f.to : !name ? f.elements.name : f.from).focus(); return; }
   const which = f.which.value === "h" ? x.anyH : f.which.value === "m" ? x.anyM : tr(ITEMS[f.which.value].name);
   const lines = [`${buy ? t.oBuy : t.oRent}: ${which}`, ...(buy ? [] : [`${t.fFrom}: ${a}`, `${t.fTo}: ${b}`]), `${t.fName}: ${name}`];
+  if (!buy && DEPOSIT) lines.push(x.depMail(DEPOSIT));
   if (f.phone.value.trim()) lines.push(`${lang === "en" ? "Phone" : "Téléphone"}: ${f.phone.value.trim()}`);
   if (f.msg.value.trim()) lines.push("", f.msg.value.trim());
   st.innerHTML = `${x.ok}<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>.`;
