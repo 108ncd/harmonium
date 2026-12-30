@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harmoniums à louer ou à acheter, Montréal</title>
-<meta name="description" content="Harmoniums à louer (3 mois et plus) ou à acheter à Montréal. Harmoniums to rent or buy in Montreal.">
+<title>Harmoniums et mridangas à louer, Montréal</title>
+<meta name="description" content="Harmoniums et mridangas à louer à Montréal, 3 mois et plus. Harmoniums aussi à vendre. Harmonium and mridanga rental in Montreal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%238A2B22'/%3E%3Cpath d='M5 11h22v16H5z' fill='%23fff'/%3E%3Cpath d='M10 11h4v9h-4zM18 11h4v9h-4z' fill='%23231512'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
@@ -100,9 +100,9 @@ footer a{color:#fff}
     <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
   </div></div>
   <div class="pitch">
-    <h1 data-t="title">Harmoniums à louer ou à acheter à Montréal</h1>
-    <div><p data-t="intro" style="margin-bottom:1.25rem">Louez-en un pour trois mois ou plus, le temps d’apprendre, ou achetez-le.</p>
-    <a class="btn" href="#harmoniums" data-t="see">Voir les harmoniums</a></div>
+    <h1 data-t="title">Harmoniums et mridangas à louer à Montréal</h1>
+    <div><p data-t="intro" style="margin-bottom:1.25rem">Louez un instrument pour trois mois ou plus, le temps d’apprendre. Les harmoniums sont aussi à vendre.</p>
+    <a class="btn" href="#harmoniums" data-t="see">Voir les instruments</a></div>
   </div>
   <div class="instrument">
     <div class="top"><span class="hint" data-t="hint">Touchez les notes pour jouer</span>
@@ -119,11 +119,18 @@ footer a{color:#fff}
   <ul class="list" id="list"></ul>
 </div></section>
 
+<section id="mridangas" style="padding-top:0"><div class="wrap">
+  <h2 data-t="drumTitle">Les mridangas</h2>
+  <p class="lede" data-t="drumLede">Le tambour à deux faces du kirtan. En location seulement.</p>
+  <dl class="rates" id="drumRates"></dl>
+  <ul class="list" id="drumList"></ul>
+</div></section>
+
 <section class="how"><div class="wrap">
   <div>
     <h2 data-t="howTitle">Comment ça marche</h2>
     <ol class="steps">
-      <li><div><b data-t="s1">Envoyez votre demande</b><span data-t="s1t">Choisissez un harmonium, puis la location ou l’achat.</span></div></li>
+      <li><div><b data-t="s1">Envoyez votre demande</b><span data-t="s1t">Choisissez un instrument et vos dates.</span></div></li>
       <li><div><b data-t="s2">Recevez la confirmation</b><span data-t="s2t">On vous répond par courriel pour confirmer la disponibilité.</span></div></li>
       <li><div><b data-t="s3">Venez le chercher à Montréal</b><span data-t="s3t">L’adresse et l’heure sont fixées avec vous.</span></div></li>
     </ol>
@@ -131,10 +138,10 @@ footer a{color:#fff}
   <div>
     <h2 data-t="careTitle">En prendre soin</h2>
     <ul class="care">
-      <li data-t="c1">Gardez-le au sec, loin du soleil direct et des calorifères.</li>
-      <li data-t="c2">Ouvrez au moins un registre avant de pomper.</li>
-      <li data-t="c3">Pompez doucement : le soufflet n’a pas besoin de force.</li>
-      <li data-t="c4">Refermez le soufflet et le couvercle avant de le déplacer.</li>
+      <li data-t="c1">Gardez l’instrument au sec, loin du soleil direct et des calorifères.</li>
+      <li data-t="c2">Harmonium : ouvrez au moins un registre, puis pompez doucement.</li>
+      <li data-t="c3">Harmonium : refermez le soufflet et le couvercle avant de le déplacer.</li>
+      <li data-t="c4">Mridanga : évitez les chocs et ne mouillez pas les peaux.</li>
     </ul>
   </div>
 </div></section>
@@ -144,7 +151,7 @@ footer a{color:#fff}
   <p class="lede" data-t="formLede">Rien n’est réservé avant la confirmation par courriel.</p>
   <form id="form" novalidate>
     <label><span data-t="fKind">Je souhaite</span><select name="kind"><option value="rent" data-t="oRent">Louer</option><option value="buy" data-t="oBuy">Acheter</option></select></label>
-    <label><span data-t="fWhich">Harmonium</span><select name="which" id="which"></select></label>
+    <label><span data-t="fWhich">Instrument</span><select name="which" id="which"></select></label>
     <div class="two" id="dates">
       <label><span data-t="fFrom">Du</span><input type="date" name="from" required></label>
       <label><span data-t="fTo">Au</span><input type="date" name="to" required></label>
@@ -160,31 +167,32 @@ footer a{color:#fff}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span data-t="foot">Harmoniums à louer ou à acheter, Montréal</span><a id="mail"></a></div></footer>
+<footer><div class="wrap"><span data-t="foot">Harmoniums et mridangas à louer, Montréal</span><a id="mail"></a></div></footer>
 
 <script src="harmoniums.js"></script>
 <script>
 /* French page text lives in the HTML above. English versions: */
 const EN = {
-  title:"Harmoniums to rent or buy in Montreal", intro:"Rent one for three months or more while you learn, or buy it.",
-  see:"See the harmoniums", hint:"Tap the keys to play", drone:"Drone",
+  title:"Harmoniums and mridangas for rent in Montreal", intro:"Rent an instrument for three months or more while you learn. The harmoniums are also for sale.",
+  see:"See the instruments", hint:"Tap the keys to play", drone:"Drone",
   listTitle:"The harmoniums", listLede:"Pick the one you like, or ask for advice if you’re not sure.",
-  howTitle:"How it works", s1:"Send your request", s1t:"Choose a harmonium, then rent or buy.",
+  drumTitle:"The mridangas", drumLede:"The two-headed kirtan drum. For rent only.",
+  howTitle:"How it works", s1:"Send your request", s1t:"Choose an instrument and your dates.",
   s2:"Get a confirmation", s2t:"You’ll get an email reply confirming availability.",
   s3:"Pick it up in Montreal", s3t:"We’ll agree on the address and time with you.",
-  careTitle:"Taking care of it", c1:"Keep it dry, away from direct sun and heaters.", c2:"Open at least one stop before pumping.",
-  c3:"Pump gently: the bellows don’t need force.", c4:"Close the bellows and the lid before moving it.",
+  careTitle:"Taking care of it", c1:"Keep the instrument dry, away from direct sun and heaters.", c2:"Harmonium: open at least one stop, then pump gently.",
+  c3:"Harmonium: close the bellows and the lid before moving it.", c4:"Mridanga: avoid knocks and don’t wet the heads.",
   formTitle:"Your request", formLede:"Nothing is reserved until it’s confirmed by email.",
-  fWhich:"Harmonium", fFrom:"From", fTo:"To", fName:"Name", fPhone:"Phone (optional)", fMsg:"Message (optional)",
-  send:"Prepare the email", foot:"Harmoniums to rent or buy, Montreal", fKind:"I’d like to", oRent:"Rent", oBuy:"Buy"
+  fWhich:"Instrument", fFrom:"From", fTo:"To", fName:"Name", fPhone:"Phone (optional)", fMsg:"Message (optional)",
+  send:"Prepare the email", foot:"Harmoniums and mridangas for rent, Montreal", fKind:"I’d like to", oRent:"Rent", oBuy:"Buy"
 };
 /* Text the script writes itself */
 const X = {
-  fr:{ doc:"Harmoniums à louer ou à acheter, Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", out:"Non disponible", any:"Pas de préférence",
-    subjs:{rent:"Location d’harmonium", buy:"Achat d’harmonium"}, noName:"Indiquez votre nom.", miss:"Indiquez votre nom et les deux dates.", order:d => `La location dure au moins ${MIN_MONTHS} mois : choisissez une fin le ${d} ou après.`, past:"La date de début est déjà passée.",
+  fr:{ doc:"Harmoniums et mridangas à louer, Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", askM:"Demander ce mridanga", out:"Non disponible", anyH:"Harmonium, pas de préférence", anyM:"Mridanga, pas de préférence",
+    subjs:{rent:"Location", buy:"Achat"}, noName:"Indiquez votre nom.", miss:"Indiquez votre nom et les deux dates.", order:d => `La location dure au moins ${MIN_MONTHS} mois : choisissez une fin le ${d} ou après.`, past:"La date de début est déjà passée.",
     ok:"Votre courriel est prêt : appuyez sur Envoyer dans votre application. Rien ne s’est ouvert? Écrivez à " },
-  en:{ doc:"Harmoniums to rent or buy, Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", out:"Not available", any:"No preference",
-    subjs:{rent:"Harmonium rental", buy:"Harmonium purchase"}, noName:"Enter your name.", miss:"Enter your name and both dates.", order:d => `Rentals last at least ${MIN_MONTHS} months: choose an end date of ${d} or later.`, past:"The start date has already passed.",
+  en:{ doc:"Harmoniums and mridangas for rent, Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", askM:"Request this mridanga", out:"Not available", anyH:"Harmonium, no preference", anyM:"Mridanga, no preference",
+    subjs:{rent:"Rental", buy:"Purchase"}, noName:"Enter your name.", miss:"Enter your name and both dates.", order:d => `Rentals last at least ${MIN_MONTHS} months: choose an end date of ${d} or later.`, past:"The start date has already passed.",
     ok:"Your email is ready: press Send in your email app. Nothing opened? Write to " }
 };
 const $ = id => document.getElementById(id), FR = {};
@@ -195,6 +203,17 @@ let lang = "fr";
 try { lang = localStorage.getItem("lang") === "en" ? "en" : "fr"; } catch(e){}
 const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "fr") lang = q;
 
+const ITEMS = [...HARMONIUMS.map(h => ({...h, drum:false})), ...MRIDANGAS.map(m => ({...m, drum:true}))];
+function drumDrawing(wood){
+  /* outline: big head on the left (x=52), widest at x=125, small head on the right (x=252) */
+  const pts = [];
+  const half = x => x < 125 ? 42 + 20*Math.sin((x-52)/73*Math.PI/2) : 24 + 38*Math.cos((x-125)/127*Math.PI/2);
+  for (let x=52;x<=252;x+=5) pts.push(x);
+  const up = pts.map(x => `${x} ${(100-half(x)).toFixed(1)}`), dn = pts.slice().reverse().map(x => `${x} ${(100+half(x)).toFixed(1)}`);
+  let s = `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M${up.join("L")}L${dn.join("L")}z" fill="${wood}"/>`;
+  for (let i=-4;i<=4;i++) { const k = i/4.4; s += `<path d="M${pts.map(x => `${x} ${(100+half(x)*Math.sin(k*Math.PI/2)).toFixed(1)}`).join("L")}" fill="none" stroke="#F3E3C0" stroke-width="2.2"/>`; }
+  return s + `<ellipse cx="252" cy="100" rx="8" ry="25" fill="#D9C29A"/><ellipse cx="52" cy="100" rx="15" ry="43" fill="#D9C29A"/><ellipse cx="50" cy="100" rx="12" ry="36" fill="#F7EFDD"/><ellipse cx="49" cy="100" rx="6" ry="17" fill="#1A0E0C"/></svg>`;
+}
 function drawing(wood){
   let s = `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 62l20-28h180l20 28z" fill="${wood}"/><path d="M40 62l20-28h180l20 28z" fill="#fff" opacity=".18"/>`;
   for (let i=0;i<9;i++) s += `<path d="M${76+i*17} 41l5 7-5 7-5-7z" fill="#1A0E0C" opacity=".65"/>`;
@@ -206,7 +225,7 @@ function drawing(wood){
 }
 /* Looks for images/<name>.jpg, .jpeg, .png, .webp; keeps the drawing if none exists */
 const found = {};
-HARMONIUMS.forEach((h,i) => {
+ITEMS.forEach((h,i) => {
   const ext = ["jpg","jpeg","png","webp","JPG"];
   (function next(n){
     if (n >= ext.length) return;
@@ -218,31 +237,42 @@ HARMONIUMS.forEach((h,i) => {
 });
 function list(){
   const x = X[lang];
-  $("rates").innerHTML = RATES.map(r => `<div><dt>${esc(tr(r))}</dt><dd>${lang === "en" ? "$" + r.price : r.price + "\u00a0$"}</dd></div>`).join("");
-  $("list").innerHTML = HARMONIUMS.map((h,i) => `<li><div class="pic">${found[i] ? `<img src="${esc(found[i])}" alt="${esc(tr(h.name))}">` : drawing(h.wood) + `<small>${x.pic}</small>`}</div>
+  const rates = list => list.map(r => `<div><dt>${esc(tr(r))}</dt><dd>${lang === "en" ? "$" + r.price : r.price + "\u00a0$"}</dd></div>`).join("");
+  $("rates").innerHTML = rates(RATES); $("drumRates").innerHTML = rates(RATES.filter(r => !r.buy));
+  const cards = drum => ITEMS.map((h,i) => h.drum !== drum ? "" : `<li><div class="pic">${found[i] ? `<img src="${esc(found[i])}" alt="${esc(tr(h.name))}">` : (drum ? drumDrawing : drawing)(h.wood) + `<small>${x.pic}</small>`}</div>
     <h3>${esc(tr(h.name))}</h3>${tr(h.note) ? `<p class="meta">${esc(tr(h.note))}</p>` : ""}${tr(h.price) ? `<p class="price">${esc(tr(h.price))}</p>` : ""}
-    ${h.available ? `<a class="btn" href="#demande" data-pick="${i}">${x.ask}</a>` : `<p class="out">${x.out}</p>`}</li>`).join("");
+    ${h.available ? `<a class="btn" href="#demande" data-pick="${i}">${drum ? x.askM : x.ask}</a>` : `<p class="out">${x.out}</p>`}</li>`).join("");
+  $("list").innerHTML = cards(false); $("drumList").innerHTML = cards(true);
+}
+/* Drums are rental only, so they leave the menu when "buy" is chosen */
+function options(want){
+  const x = X[lang], buy = $("form").kind.value === "buy", keep = want ?? $("which").value;
+  const opts = drum => ITEMS.map((h,i) => h.drum === drum && h.available ? `<option value="${i}">${esc(tr(h.name))}</option>` : "").join("");
+  $("which").innerHTML = `<option value="h">${x.anyH}</option>${opts(false)}` + (buy ? "" : `<option value="m">${x.anyM}</option>${opts(true)}`);
+  $("which").value = keep || "h"; if ($("which").selectedIndex < 0) $("which").value = "h";
 }
 function render(){
   const x = X[lang];
   document.documentElement.lang = lang; document.title = x.doc;
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = (lang === "en" ? EN : FR)[e.dataset.t]);
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  const keep = $("which").value;
-  $("which").innerHTML = `<option value="">${x.any}</option>` + HARMONIUMS.map((h,i) => h.available ? `<option value="${i}">${esc(tr(h.name))}</option>` : "").join("");
-  $("which").value = keep; $("status").hidden = true;
+  options(); $("status").hidden = true;
   list();
 }
 $("mail").textContent = CONTACT_EMAIL; $("mail").href = "mailto:" + CONTACT_EMAIL;
 document.querySelector(".lang").onclick = e => { const b = e.target.closest("[data-lang]"); if (!b) return; lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch(e){} render(); };
-$("list").onclick = e => { const a = e.target.closest("[data-pick]"); if (a) $("which").value = a.dataset.pick; };
+document.querySelector("main").addEventListener("click", e => {
+  const a = e.target.closest("[data-pick]"); if (!a) return;
+  if (ITEMS[a.dataset.pick].drum && f.kind.value === "buy") { f.kind.value = "rent"; f.kind.onchange(); }
+  options(a.dataset.pick);
+});
 
 const f = $("form"), now = new Date(), today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
 /* Same day N months later, or that month's last day if it is shorter */
 const minEnd = iso => { const [y,m,d] = iso.split("-").map(Number), last = new Date(Date.UTC(y, m-1+MIN_MONTHS+1, 0)).getUTCDate(); return new Date(Date.UTC(y, m-1+MIN_MONTHS, Math.min(d,last))).toISOString().slice(0,10); };
 f.from.min = today; f.to.min = minEnd(today);
 f.from.onchange = () => { if (!f.from.value) return; f.to.min = minEnd(f.from.value); if (!f.to.value || f.to.value < f.to.min) f.to.value = f.to.min; };
-f.kind.onchange = () => { $("dates").hidden = f.kind.value === "buy"; $("status").hidden = true; };
+f.kind.onchange = () => { $("dates").hidden = f.kind.value === "buy"; options(); $("status").hidden = true; };
 f.onsubmit = e => {
   e.preventDefault();
   const x = X[lang], t = lang === "en" ? EN : FR, st = $("status"), name = f.elements.name.value.trim();
@@ -250,7 +280,7 @@ f.onsubmit = e => {
   const err = buy ? (name ? "" : x.noName) : !name || !a || !b ? x.miss : a < today ? x.past : short ? x.order(new Date(minEnd(a) + "T12:00:00").toLocaleDateString(lang + "-CA", {day:"numeric", month:"long", year:"numeric"})) : "";
   st.hidden = false; st.className = err ? "err" : "";
   if (err) { st.textContent = err; (buy ? f.elements.name : !a ? f.from : !b || short ? f.to : !name ? f.elements.name : f.from).focus(); return; }
-  const which = f.which.value === "" ? x.any : tr(HARMONIUMS[f.which.value].name);
+  const which = f.which.value === "h" ? x.anyH : f.which.value === "m" ? x.anyM : tr(ITEMS[f.which.value].name);
   const lines = [`${buy ? t.oBuy : t.oRent}: ${which}`, ...(buy ? [] : [`${t.fFrom}: ${a}`, `${t.fTo}: ${b}`]), `${t.fName}: ${name}`];
   if (f.phone.value.trim()) lines.push(`${lang === "en" ? "Phone" : "Téléphone"}: ${f.phone.value.trim()}`);
   if (f.msg.value.trim()) lines.push("", f.msg.value.trim());
