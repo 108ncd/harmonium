@@ -2,13 +2,21 @@
    Photos : déposez-les dans le dossier "images" avec le nom indiqué
    (harmonium-1.jpg, harmonium-2.jpg…). Elles remplacent les dessins.
 
-   price : ex. { fr:"25 $ par jour", en:"$25 per day" }
+   RATES : les tarifs, les mêmes pour tous les harmoniums.
+   price : seulement si un harmonium a un tarif différent,
+           ex. { fr:"15 $ par semaine", en:"$15 per week" }
    note  : ex. { fr:"3 octaves, avec étui", en:"3 octaves, with case" }
    Laissez "" si vous n'avez rien à indiquer. Leave "" for nothing.
    available : false = affiché « Loué en ce moment »
    Pour retirer un harmonium, supprimez sa ligne.
    ================================================================ */
 const CONTACT_EMAIL = "108.ncd@gmail.com";
+
+const RATES = [
+  { price:10, fr:"1 semaine", en:"1 week" },
+  { price:30, fr:"1 mois",    en:"1 month" },
+  { price:70, fr:"3 mois",    en:"3 months" },
+];
 
 const HARMONIUMS = [
   { photo:"harmonium-1", name:"Harmonium 1", note:"", price:"", available:true, wood:"#8A2B22" },

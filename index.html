@@ -53,14 +53,18 @@ section{padding:4.5rem 0}
 section h2{font-size:clamp(1.9rem,5vw,3rem)}
 .lede{color:var(--muted);max-width:56ch;margin-top:.7rem}
 
+.rates{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(1.5rem,7vw,4.5rem);margin:2rem 0 0}
+.rates div{display:flex;flex-direction:column-reverse}
+.rates dt{color:var(--muted)}
+.rates dd{margin:0;font:400 clamp(2rem,8vw,3rem)/1.1 Caprasimo,Georgia,serif;color:var(--lacquer)}
 .list{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:3rem 1.75rem}
 @media(min-width:640px){.list{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.list{grid-template-columns:repeat(6,1fr)}.list li{grid-column:span 2}.list li:nth-child(-n+2){grid-column:span 3}}
 .pic{position:relative;aspect-ratio:3/2;background:var(--soft);overflow:hidden}
 .pic img,.pic svg{width:100%;height:100%;display:block;object-fit:cover}
 .pic small{position:absolute;left:.75rem;bottom:.6rem;color:var(--muted);font-size:.9rem}
-.list h3{font-size:1.5rem;margin:1rem 0 .3rem}
-.list .meta{color:var(--muted)}
+.list h3{font-size:1.5rem;margin:1rem 0 .7rem}
+.list .meta{color:var(--muted);margin-bottom:.7rem}
 .list .price{font-weight:700;margin-bottom:.9rem}
 .out{font-weight:700;color:var(--lacquer)}
 
@@ -111,6 +115,7 @@ footer a{color:#fff}
 <section id="harmoniums"><div class="wrap">
   <h2 data-t="listTitle">Les harmoniums</h2>
   <p class="lede" data-t="listLede">Choisissez celui qui vous plaît, ou demandez conseil si vous hésitez.</p>
+  <dl class="rates" id="rates"></dl>
   <ul class="list" id="list"></ul>
 </div></section>
 
@@ -119,7 +124,7 @@ footer a{color:#fff}
     <h2 data-t="howTitle">Comment louer</h2>
     <ol class="steps">
       <li><div><b data-t="s1">Envoyez vos dates</b><span data-t="s1t">Indiquez l’harmonium souhaité et la durée de location.</span></div></li>
-      <li><div><b data-t="s2">Recevez la confirmation</b><span data-t="s2t">On vous répond par courriel avec la disponibilité et le prix.</span></div></li>
+      <li><div><b data-t="s2">Recevez la confirmation</b><span data-t="s2t">On vous répond par courriel pour confirmer la disponibilité.</span></div></li>
       <li><div><b data-t="s3">Venez le chercher à Montréal</b><span data-t="s3t">L’adresse et l’heure sont fixées avec vous.</span></div></li>
     </ol>
   </div>
@@ -164,7 +169,7 @@ const EN = {
   see:"See the harmoniums", hint:"Tap the keys to play", drone:"Drone",
   listTitle:"The harmoniums", listLede:"Pick the one you like, or ask for advice if you’re not sure.",
   howTitle:"How to rent", s1:"Send your dates", s1t:"Say which harmonium you’d like and for how long.",
-  s2:"Get a confirmation", s2t:"You’ll get an email reply with availability and price.",
+  s2:"Get a confirmation", s2t:"You’ll get an email reply confirming availability.",
   s3:"Pick it up in Montreal", s3t:"We’ll agree on the address and time with you.",
   careTitle:"Taking care of it", c1:"Keep it dry, away from direct sun and heaters.", c2:"Open at least one stop before pumping.",
   c3:"Pump gently: the bellows don’t need force.", c4:"Close the bellows and the lid before moving it.",
@@ -174,10 +179,10 @@ const EN = {
 };
 /* Text the script writes itself */
 const X = {
-  fr:{ doc:"Location d’harmoniums à Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", price:"Prix sur demande", out:"Loué en ce moment", any:"Pas de préférence",
+  fr:{ doc:"Location d’harmoniums à Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", out:"Loué en ce moment", any:"Pas de préférence",
     subj:"Location d’harmonium", miss:"Indiquez votre nom et les deux dates.", order:"La date de fin doit suivre la date de début.", past:"La date de début est déjà passée.",
     ok:"Votre courriel est prêt : appuyez sur Envoyer dans votre application. Rien ne s’est ouvert? Écrivez à " },
-  en:{ doc:"Harmonium rental in Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", price:"Price on request", out:"Currently rented", any:"No preference",
+  en:{ doc:"Harmonium rental in Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", out:"Currently rented", any:"No preference",
     subj:"Harmonium rental", miss:"Enter your name and both dates.", order:"The end date must come after the start date.", past:"The start date has already passed.",
     ok:"Your email is ready: press Send in your email app. Nothing opened? Write to " }
 };
@@ -212,8 +217,9 @@ HARMONIUMS.forEach((h,i) => {
 });
 function list(){
   const x = X[lang];
+  $("rates").innerHTML = RATES.map(r => `<div><dt>${esc(tr(r))}</dt><dd>${lang === "en" ? "$" + r.price : r.price + "\u00a0$"}</dd></div>`).join("");
   $("list").innerHTML = HARMONIUMS.map((h,i) => `<li><div class="pic">${found[i] ? `<img src="${esc(found[i])}" alt="${esc(tr(h.name))}">` : drawing(h.wood) + `<small>${x.pic}</small>`}</div>
-    <h3>${esc(tr(h.name))}</h3>${tr(h.note) ? `<p class="meta">${esc(tr(h.note))}</p>` : ""}<p class="price">${esc(tr(h.price) || x.price)}</p>
+    <h3>${esc(tr(h.name))}</h3>${tr(h.note) ? `<p class="meta">${esc(tr(h.note))}</p>` : ""}${tr(h.price) ? `<p class="price">${esc(tr(h.price))}</p>` : ""}
     ${h.available ? `<a class="btn" href="#demande" data-pick="${i}">${x.ask}</a>` : `<p class="out">${x.out}</p>`}</li>`).join("");
 }
 function render(){
