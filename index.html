@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location d’harmoniums à Montréal</title>
+<meta name="description" content="Harmoniums à louer à Montréal pour un kirtan, un cours ou un concert. Harmonium rental in Montreal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%238A2B22'/%3E%3Cpath d='M5 11h22v16H5z' fill='%23fff'/%3E%3Cpath d='M10 11h4v9h-4zM18 11h4v9h-4z' fill='%23231512'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--velvet:#0C4A50;--velvet-2:#083A3F;--lacquer:#8A2B22;--lacquer-2:#6A1D17;--brass:#EDB83D;--ink:#1D2A2C;--muted:#52656A;--soft:#E9F0F0;--line:#C6D5D6}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Albert Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.btn{display:inline-block;background:var(--brass);color:var(--ink);border:0;border-radius:.35rem;padding:.8rem 1.25rem;font:700 1rem/1.3 "Albert Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#F7C95A}
+
+.hero{background:var(--velvet);color:#fff;overflow:hidden}
+.bar{display:flex;justify-content:flex-end;padding:1rem 0}
+.lang{display:flex;gap:.25rem}
+.lang button{background:none;border:0;border-bottom:3px solid transparent;color:#fff;font:600 1rem "Albert Sans",system-ui,sans-serif;padding:.6rem .5rem;cursor:pointer}
+.lang button[aria-pressed=true]{border-color:var(--brass)}
+.pitch{display:grid;gap:1.25rem;padding:1.25rem 0 2.5rem}
+.pitch h1{font-size:clamp(2.5rem,8.5vw,5.25rem);max-width:13ch}
+.pitch p{max-width:44ch;font-size:1.125rem}
+@media(min-width:800px){.pitch{grid-template-columns:1fr 20rem;align-items:end;gap:3rem}}
+
+/* the playable instrument */
+.instrument{background:var(--lacquer);border-radius:.6rem .6rem 0 0;padding:1rem .9rem 0;box-shadow:inset 0 3px 0 #B4493C}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .2rem .9rem}
+.hint{font-weight:600}
+.stop{display:flex;align-items:center;gap:.6rem;background:none;border:0;color:#fff;font:600 1rem "Albert Sans",system-ui,sans-serif;cursor:pointer;padding:.3rem 0;min-height:2.75rem}
+.stop i{width:1.7rem;height:1.7rem;border-radius:50%;background:#F7F5EE;border:.3rem solid var(--lacquer-2);transition:transform .15s,background .15s}
+.stop[aria-pressed=true] i{background:var(--brass);transform:scale(1.25)}
+.keys{position:relative;display:flex;height:clamp(9rem,24vw,14rem);background:#1A0E0C;padding:.35rem .35rem 0;gap:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.k{border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.w{flex:1 1 0;background:#FBFAF5;border-radius:0 0 .2rem .2rem}
+.w.on{background:var(--brass)}
+.slot{flex:0 0 0;width:0;position:relative;z-index:1;margin:0 -1px}
+.b{position:absolute;top:0;left:0;transform:translateX(-50%);height:60%;width:clamp(1.4rem,3.6vw,2.4rem);background:#231512;border-radius:0 0 .2rem .2rem}
+.b.on{background:#B8791A}
+.k:focus-visible{outline-offset:-4px;outline-color:#0A8791}
+@media(max-width:699px){.far{display:none}}
+
+section{padding:4.5rem 0}
+section h2{font-size:clamp(1.9rem,5vw,3rem)}
+.lede{color:var(--muted);max-width:56ch;margin-top:.7rem}
+
+.list{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:3rem 1.75rem}
+@media(min-width:640px){.list{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.list{grid-template-columns:repeat(6,1fr)}.list li{grid-column:span 2}.list li:nth-child(-n+2){grid-column:span 3}}
+.pic{position:relative;aspect-ratio:3/2;background:var(--soft);overflow:hidden}
+.pic img,.pic svg{width:100%;height:100%;display:block;object-fit:cover}
+.pic small{position:absolute;left:.75rem;bottom:.6rem;color:var(--muted);font-size:.9rem}
+.list h3{font-size:1.5rem;margin:1rem 0 .3rem}
+.list .meta{color:var(--muted)}
+.list .price{font-weight:700;margin-bottom:.9rem}
+.out{font-weight:700;color:var(--lacquer)}
+
+.how{background:var(--soft)}
+.how .wrap{display:grid;gap:3rem}
+@media(min-width:800px){.how .wrap{grid-template-columns:3fr 2fr;gap:5rem}}
+.steps{margin:1.75rem 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;padding:1.1rem 0;border-top:2px solid var(--line)}
+.steps li::before{content:counter(s);font:400 1.9rem/1 Caprasimo,Georgia,serif;color:var(--lacquer)}
+.steps b{display:block}
+.care{margin:1.75rem 0 0;padding-left:1.2rem}
+.care li{margin-bottom:.7rem}
+.care li::marker{color:var(--lacquer)}
+
+form{display:grid;gap:1.1rem;max-width:40rem;margin-top:2rem}
+.two{display:grid;gap:1.1rem}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:.35rem;font-weight:600;min-width:0}
+input,select,textarea{font:400 1.0625rem/1.4 "Albert Sans",system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #7F9598;border-radius:.35rem;padding:.7rem .75rem;width:100%;min-width:0;min-height:3rem}
+#status{margin-top:1.25rem;max-width:40rem;padding:1rem 1.1rem;background:var(--soft)}
+#status.err{background:#F9E4E1;color:#6A1D17}
+#status a{font-weight:700;color:inherit}
+
+footer{background:var(--velvet-2);color:#fff;padding:2rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="bar"><div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" lang="fr" aria-pressed="true">Français</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </div></div>
+  <div class="pitch">
+    <h1 data-t="title">Harmoniums à louer à Montréal</h1>
+    <div><p data-t="intro" style="margin-bottom:1.25rem">Pour un kirtan, un cours, un concert, ou pour essayer l’instrument avant d’en acheter un.</p>
+    <a class="btn" href="#harmoniums" data-t="see">Voir les harmoniums</a></div>
+  </div>
+  <div class="instrument">
+    <div class="top"><span class="hint" data-t="hint">Touchez les notes pour jouer</span>
+      <button class="stop" type="button" id="drone" aria-pressed="false"><i></i><span data-t="drone">Bourdon</span></button></div>
+    <div class="keys" id="keys" role="group" aria-label="Clavier / Keyboard"></div>
+  </div>
+</div></header>
+
+<main>
+<section id="harmoniums"><div class="wrap">
+  <h2 data-t="listTitle">Les harmoniums</h2>
+  <p class="lede" data-t="listLede">Choisissez celui qui vous plaît, ou demandez conseil si vous hésitez.</p>
+  <ul class="list" id="list"></ul>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div>
+    <h2 data-t="howTitle">Comment louer</h2>
+    <ol class="steps">
+      <li><div><b data-t="s1">Envoyez vos dates</b><span data-t="s1t">Indiquez l’harmonium souhaité et la durée de location.</span></div></li>
+      <li><div><b data-t="s2">Recevez la confirmation</b><span data-t="s2t">On vous répond par courriel avec la disponibilité et le prix.</span></div></li>
+      <li><div><b data-t="s3">Venez le chercher à Montréal</b><span data-t="s3t">L’adresse et l’heure sont fixées avec vous.</span></div></li>
+    </ol>
+  </div>
+  <div>
+    <h2 data-t="careTitle">En prendre soin</h2>
+    <ul class="care">
+      <li data-t="c1">Gardez-le au sec, loin du soleil direct et des calorifères.</li>
+      <li data-t="c2">Ouvrez au moins un registre avant de pomper.</li>
+      <li data-t="c3">Pompez doucement : le soufflet n’a pas besoin de force.</li>
+      <li data-t="c4">Refermez le soufflet et le couvercle avant de le déplacer.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="demande"><div class="wrap">
+  <h2 data-t="formTitle">Demande de location</h2>
+  <p class="lede" data-t="formLede">Ce n’est pas encore une réservation : elle est confirmée par courriel.</p>
+  <form id="form" novalidate>
+    <label><span data-t="fWhich">Harmonium</span><select name="which" id="which"></select></label>
+    <div class="two">
+      <label><span data-t="fFrom">Du</span><input type="date" name="from" required></label>
+      <label><span data-t="fTo">Au</span><input type="date" name="to" required></label>
+    </div>
+    <div class="two">
+      <label><span data-t="fName">Nom</span><input name="name" autocomplete="name" required></label>
+      <label><span data-t="fPhone">Téléphone (facultatif)</span><input name="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <label><span data-t="fMsg">Message (facultatif)</span><textarea name="msg" rows="4"></textarea></label>
+    <div><button class="btn" type="submit" data-t="send">Préparer le courriel</button></div>
+  </form>
+  <div id="status" role="status" hidden></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span data-t="foot">Location d’harmoniums, Montréal</span><a id="mail"></a></div></footer>
+
+<script src="harmoniums.js"></script>
+<script>
+/* French page text lives in the HTML above. English versions: */
+const EN = {
+  title:"Harmoniums for rent in Montreal", intro:"For a kirtan, a class, a concert, or to try the instrument before buying one.",
+  see:"See the harmoniums", hint:"Tap the keys to play", drone:"Drone",
+  listTitle:"The harmoniums", listLede:"Pick the one you like, or ask for advice if you’re not sure.",
+  howTitle:"How to rent", s1:"Send your dates", s1t:"Say which harmonium you’d like and for how long.",
+  s2:"Get a confirmation", s2t:"You’ll get an email reply with availability and price.",
+  s3:"Pick it up in Montreal", s3t:"We’ll agree on the address and time with you.",
+  careTitle:"Taking care of it", c1:"Keep it dry, away from direct sun and heaters.", c2:"Open at least one stop before pumping.",
+  c3:"Pump gently: the bellows don’t need force.", c4:"Close the bellows and the lid before moving it.",
+  formTitle:"Rental request", formLede:"This isn’t a booking yet: bookings are confirmed by email.",
+  fWhich:"Harmonium", fFrom:"From", fTo:"To", fName:"Name", fPhone:"Phone (optional)", fMsg:"Message (optional)",
+  send:"Prepare the email", foot:"Harmonium rental, Montreal"
+};
+/* Text the script writes itself */
+const X = {
+  fr:{ doc:"Location d’harmoniums à Montréal", pic:"Dessin, photo à venir", ask:"Demander cet harmonium", price:"Prix sur demande", out:"Loué en ce moment", any:"Pas de préférence",
+    subj:"Location d’harmonium", miss:"Indiquez votre nom et les deux dates.", order:"La date de fin doit suivre la date de début.", past:"La date de début est déjà passée.",
+    ok:"Votre courriel est prêt : appuyez sur Envoyer dans votre application. Rien ne s’est ouvert? Écrivez à " },
+  en:{ doc:"Harmonium rental in Montreal", pic:"Drawing, photo to come", ask:"Request this harmonium", price:"Price on request", out:"Currently rented", any:"No preference",
+    subj:"Harmonium rental", miss:"Enter your name and both dates.", order:"The end date must come after the start date.", past:"The start date has already passed.",
+    ok:"Your email is ready: press Send in your email app. Nothing opened? Write to " }
+};
+const $ = id => document.getElementById(id), FR = {};
+document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.textContent);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tr = v => v && typeof v === "object" ? (v[lang] || v.fr || "") : (v || "");
+let lang = "fr";
+try { lang = localStorage.getItem("lang") === "en" ? "en" : "fr"; } catch(e){}
+const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "fr") lang = q;
+
+function drawing(wood){
+  let s = `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 62l20-28h180l20 28z" fill="${wood}"/><path d="M40 62l20-28h180l20 28z" fill="#fff" opacity=".18"/>`;
+  for (let i=0;i<9;i++) s += `<path d="M${76+i*17} 41l5 7-5 7-5-7z" fill="#1A0E0C" opacity=".65"/>`;
+  s += `<path d="M34 62h232v94H34z" fill="${wood}"/><path d="M46 72h208v44H46z" fill="#1A0E0C"/>`;
+  for (let i=0;i<21;i++) s += `<path d="M${48+i*9.75} 74h8.8v40h-8.8z" fill="#FBFAF5"/>`;
+  for (let i=0;i<20;i++) if (![2,6].includes(i%7)) s += `<path d="M${54.3+i*9.75} 74h6v24h-6z" fill="#1A0E0C"/>`;
+  for (let i=0;i<7;i++) s += `<circle cx="${72+i*26}" cy="136" r="6.5" fill="#F7F5EE" stroke="#1A0E0C" stroke-opacity=".4" stroke-width="2"/>`;
+  return s + `<path d="M28 156h244v8H28z" fill="#1A0E0C" opacity=".8"/></svg>`;
+}
+/* Looks for images/<name>.jpg, .jpeg, .png, .webp; keeps the drawing if none exists */
+const found = {};
+HARMONIUMS.forEach((h,i) => {
+  const ext = ["jpg","jpeg","png","webp","JPG"];
+  (function next(n){
+    if (n >= ext.length) return;
+    const im = new Image(), src = `images/${h.photo}.${ext[n]}`;
+    im.onload = () => { found[i] = src; list(); };
+    im.onerror = () => next(n+1);
+    im.src = src;
+  })(0);
+});
+function list(){
+  const x = X[lang];
+  $("list").innerHTML = HARMONIUMS.map((h,i) => `<li><div class="pic">${found[i] ? `<img src="${esc(found[i])}" alt="${esc(tr(h.name))}">` : drawing(h.wood) + `<small>${x.pic}</small>`}</div>
+    <h3>${esc(tr(h.name))}</h3>${tr(h.note) ? `<p class="meta">${esc(tr(h.note))}</p>` : ""}<p class="price">${esc(tr(h.price) || x.price)}</p>
+    ${h.available ? `<a class="btn" href="#demande" data-pick="${i}">${x.ask}</a>` : `<p class="out">${x.out}</p>`}</li>`).join("");
+}
+function render(){
+  const x = X[lang];
+  document.documentElement.lang = lang; document.title = x.doc;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = (lang === "en" ? EN : FR)[e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const keep = $("which").value;
+  $("which").innerHTML = `<option value="">${x.any}</option>` + HARMONIUMS.map((h,i) => h.available ? `<option value="${i}">${esc(tr(h.name))}</option>` : "").join("");
+  $("which").value = keep; $("status").hidden = true;
+  list();
+}
+$("mail").textContent = CONTACT_EMAIL; $("mail").href = "mailto:" + CONTACT_EMAIL;
+document.querySelector(".lang").onclick = e => { const b = e.target.closest("[data-lang]"); if (!b) return; lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch(e){} render(); };
+$("list").onclick = e => { const a = e.target.closest("[data-pick]"); if (a) $("which").value = a.dataset.pick; };
+
+const f = $("form"), now = new Date(), today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+f.from.min = f.to.min = today;
+f.from.onchange = () => { f.to.min = f.from.value || today; };
+f.onsubmit = e => {
+  e.preventDefault();
+  const x = X[lang], t = lang === "en" ? EN : FR, st = $("status"), name = f.elements.name.value.trim();
+  const a = f.from.value, b = f.to.value, err = !name || !a || !b ? x.miss : a < today ? x.past : b < a ? x.order : "";
+  st.hidden = false; st.className = err ? "err" : "";
+  if (err) { st.textContent = err; (!a ? f.from : !b || b < a ? f.to : !name ? f.elements.name : f.from).focus(); return; }
+  const which = f.which.value === "" ? x.any : tr(HARMONIUMS[f.which.value].name);
+  const lines = [`${t.fWhich}: ${which}`, `${t.fFrom}: ${a}`, `${t.fTo}: ${b}`, `${t.fName}: ${name}`];
+  if (f.phone.value.trim()) lines.push(`${lang === "en" ? "Phone" : "Téléphone"}: ${f.phone.value.trim()}`);
+  if (f.msg.value.trim()) lines.push("", f.msg.value.trim());
+  st.innerHTML = `${x.ok}<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>.`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(x.subj + " : " + which)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+};
+
+/* Playable keyboard: two octaves on wide screens, one on phones */
+const N = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"], box = $("keys");
+for (let i=0;i<=24;i++){
+  const black = [1,3,6,8,10].includes(i%12), k = document.createElement("button");
+  k.type = "button"; k.className = "k " + (black ? "b" : "w"); k.dataset.n = i; k.tabIndex = i ? -1 : 0; k.setAttribute("aria-label", N[i%12]);
+  let el = k; if (black) { el = document.createElement("span"); el.className = "slot"; el.append(k); }
+  if (i > 12) el.classList.add("far");
+  box.append(el);
+}
+let ac, out; const on = {};
+function start(id, semi, vol){
+  if (on[id]) return;
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); }
+  ac.resume();
+  const g = ac.createGain(), lp = ac.createBiquadFilter(), hz = 261.63 * 2 ** (semi/12);
+  lp.type = "lowpass"; lp.frequency.value = 2200; g.gain.value = 0; g.gain.setTargetAtTime(vol, ac.currentTime, .04);
+  const os = [[1,-4],[1,4],[.5,0]].map(([m,c]) => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz*m; o.detune.value = c; o.connect(lp); o.start(); return o; });
+  lp.connect(g); g.connect(out); on[id] = { g, os };
+}
+function stop(id){ const v = on[id]; if (!v) return; delete on[id]; v.g.gain.setTargetAtTime(0, ac.currentTime, .06); v.os.forEach(o => o.stop(ac.currentTime + .5)); }
+const press = (k,id) => { start(id, +k.dataset.n, .07); k.classList.add("on"); };
+const release = (k,id) => { stop(id); k.classList.remove("on"); };
+const held = {};
+const at = e => { const k = document.elementFromPoint(e.clientX, e.clientY); return k && k.closest("#keys .k"); };
+function move(e){ const k = at(e), p = held[e.pointerId]; if (k === p) return; if (p) release(p, "p"+e.pointerId); held[e.pointerId] = k; if (k) press(k, "p"+e.pointerId); }
+box.addEventListener("pointerdown", e => { if (e.button) return; if (e.target.releasePointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId); held[e.pointerId] = null; move(e); });
+addEventListener("pointermove", e => { if (e.pointerId in held) move(e); });
+["pointerup","pointercancel"].forEach(n => addEventListener(n, e => { const p = held[e.pointerId]; if (p) release(p, "p"+e.pointerId); delete held[e.pointerId]; }));
+box.addEventListener("contextmenu", e => e.preventDefault());
+box.addEventListener("keydown", e => {
+  const k = e.target.closest(".k"); if (!k) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) press(k, "k"+k.dataset.n); }
+  const d = {ArrowRight:1, ArrowLeft:-1}[e.key];
+  if (d) { const n = box.querySelector(`[data-n="${+k.dataset.n + d}"]`); if (n && n.offsetParent) { e.preventDefault(); k.tabIndex = -1; n.tabIndex = 0; n.focus(); } }
+});
+box.addEventListener("keyup", e => { const k = e.target.closest(".k"); if (k) release(k, "k"+k.dataset.n); });
+box.addEventListener("focusout", e => { if (on["k"+e.target.dataset.n]) release(e.target, "k"+e.target.dataset.n); });
+$("drone").onclick = e => { const b = e.currentTarget, v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); if (v) { start("d1",-12,.045); start("d2",-5,.03); } else { stop("d1"); stop("d2"); } };
+document.addEventListener("visibilitychange", () => { if (document.hidden && $("drone").getAttribute("aria-pressed") === "true") $("drone").click(); });
+render();
+</script>
+</body>
+</html>
